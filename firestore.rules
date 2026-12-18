@@ -1,0 +1,393 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global deny-by-default safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null &&
+             request.auth.uid is string &&
+             request.auth.uid.size() > 0;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+             id.size() >= 1 &&
+             id.size() <= 128 &&
+             id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function authEmail() {
+      return ('email' in request.auth.token && request.auth.token.email is string)
+        ? request.auth.token.email
+        : '';
+    }
+
+    // Verified initial admin bootstrap (requires email_verified == true to prevent spoofing)
+    function isBootstrapAdmin() {
+      return isSignedIn() &&
+             'email' in request.auth.token &&
+             'email_verified' in request.auth.token &&
+             request.auth.token.email == 'alenjohnson172004@gmail.com' &&
+             request.auth.token.email_verified == true;
+    }
+
+    // Trusted admin lookup; never trusts user-editable profile role or client claims
+    function isAdmin() {
+      return isBootstrapAdmin() ||
+             (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isPastOrNow(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] == null || isPastOrNow(data[field]);
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+             data[field] == null ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalUrl(data, field, maxLen) {
+      return !(field in data) ||
+             data[field] == null ||
+             (data[field] is string &&
+              data[field].size() <= maxLen &&
+              (data[field].size() == 0 || data[field].matches('^https://.+')));
+    }
+
+    function isValidOptionalNumber(mapData, field, maxVal) {
+      return !(field in mapData) ||
+             mapData[field] == null ||
+             ((mapData[field] is int || mapData[field] is float) &&
+              mapData[field] >= 0 &&
+              mapData[field] <= maxVal);
+    }
+
+    // --- Validation Blueprints ---
+    function hasHealthData(data) {
+      return data.conditions.size() > 0 ||
+             data.allergies.size() > 0 ||
+             data.diets.size() > 0 ||
+             data.avoidIngredients.size() > 0;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+               'userId', 'name', 'email', 'role',
+               'conditions', 'allergies', 'diets', 'avoidIngredients',
+               'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId', 'name', 'email', 'role',
+               'conditions', 'allergies', 'diets', 'avoidIngredients',
+               'consentAt', 'createdAt', 'updatedAt'
+             ]) &&
+             data.userId is string && isValidId(data.userId) && data.userId == request.auth.uid &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+             data.email is string && data.email.size() <= 254 && data.email == authEmail() &&
+             data.role in ['user', 'admin'] &&
+             data.conditions is list && data.conditions.size() <= 5 &&
+             data.conditions.hasOnly([
+               'diabetes', 'hypertension', 'high_cholesterol', 'celiac', 'lactose_intolerance'
+             ]) &&
+             data.allergies is list && data.allergies.size() <= 10 &&
+             data.allergies.hasOnly([
+               'milk', 'egg', 'peanut', 'tree_nut', 'soy',
+               'gluten', 'fish', 'shellfish', 'sesame', 'mustard'
+             ]) &&
+             data.diets is list && data.diets.size() <= 4 &&
+             data.diets.hasOnly(['vegetarian', 'vegan', 'no_pork', 'no_beef']) &&
+             data.avoidIngredients is list && data.avoidIngredients.size() <= 50 &&
+             (data.avoidIngredients.size() == 0 ||
+              (data.avoidIngredients[0] is string && data.avoidIngredients[0].size() <= 80)) &&
+             isValidOptionalTimestamp(data, 'consentAt') &&
+             (!hasHealthData(data) ||
+              ('consentAt' in data && data.consentAt != null && isPastOrNow(data.consentAt))) &&
+             isPastOrNow(data.createdAt) &&
+             isPastOrNow(data.updatedAt);
+    }
+
+    function isValidAdminRecord(data, adminUid) {
+      return data.keys().hasAll(['userId', 'email', 'grantedBy', 'createdAt']) &&
+             data.keys().hasOnly(['userId', 'email', 'label', 'grantedBy', 'createdAt', 'updatedAt']) &&
+             data.userId is string && isValidId(data.userId) && data.userId == adminUid &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+             isValidOptionalString(data, 'label', 120) &&
+             data.grantedBy is string && isValidId(data.grantedBy) &&
+             isPastOrNow(data.createdAt) &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidIngredient(data) {
+      return data.keys().hasAll(['name', 'aliases', 'allergens', 'flags', 'active', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['name', 'aliases', 'allergens', 'flags', 'active', 'createdAt', 'updatedAt']) &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.aliases is list && data.aliases.size() <= 30 &&
+             (data.aliases.size() == 0 || (data.aliases[0] is string && data.aliases[0].size() <= 80)) &&
+             data.allergens is list && data.allergens.size() <= 10 &&
+             data.allergens.hasOnly([
+               'milk', 'egg', 'peanut', 'tree_nut', 'soy',
+               'gluten', 'fish', 'shellfish', 'sesame', 'mustard'
+             ]) &&
+             data.flags is list && data.flags.size() <= 4 &&
+             data.flags.hasOnly(['meat', 'pork', 'beef', 'animal_product']) &&
+             data.active is bool &&
+             isPastOrNow(data.createdAt) &&
+             isPastOrNow(data.updatedAt);
+    }
+
+    function isValidNutrition(n) {
+      return n is map &&
+             n.keys().hasOnly(['calories', 'sugarG', 'carbsG', 'sodiumMg', 'satFatG', 'proteinG', 'estimated']) &&
+             isValidOptionalNumber(n, 'calories', 10000) &&
+             isValidOptionalNumber(n, 'sugarG', 1000) &&
+             isValidOptionalNumber(n, 'carbsG', 2000) &&
+             isValidOptionalNumber(n, 'sodiumMg', 50000) &&
+             isValidOptionalNumber(n, 'satFatG', 1000) &&
+             isValidOptionalNumber(n, 'proteinG', 1000) &&
+             (!('estimated' in n) || n.estimated is bool);
+    }
+
+    function isValidMenuItem(data) {
+      return data.keys().hasAll([
+               'name', 'description', 'category', 'priceINR', 'available',
+               'ingredientIds', 'nutrition', 'ingredientsComplete', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'name', 'description', 'category', 'priceINR', 'imageUrl', 'available',
+               'ingredientIds', 'nutrition', 'ingredientsComplete', 'createdAt', 'updatedAt'
+             ]) &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+             data.description is string && data.description.size() <= 600 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             (data.priceINR is int || data.priceINR is float) && data.priceINR > 0 && data.priceINR <= 100000 &&
+             isValidOptionalUrl(data, 'imageUrl', 500) &&
+             data.available is bool &&
+             data.ingredientIds is list && data.ingredientIds.size() <= 50 &&
+             (data.ingredientIds.size() == 0 ||
+              (data.ingredientIds[0] is string && data.ingredientIds[0].size() <= 128)) &&
+             isValidNutrition(data.nutrition) &&
+             data.ingredientsComplete is bool &&
+             isPastOrNow(data.createdAt) &&
+             isPastOrNow(data.updatedAt);
+    }
+
+    function isValidOrderStatus(status) {
+      return status in ['PLACED', 'CONFIRMED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED'];
+    }
+
+    // Forward-only transitions; cancel permitted only before OUT_FOR_DELIVERY
+    function isValidOrderTransition(fromStatus, toStatus) {
+      return (fromStatus == 'PLACED' && toStatus in ['CONFIRMED', 'CANCELLED']) ||
+             (fromStatus == 'CONFIRMED' && toStatus in ['PREPARING', 'CANCELLED']) ||
+             (fromStatus == 'PREPARING' && toStatus in ['OUT_FOR_DELIVERY', 'CANCELLED']) ||
+             (fromStatus == 'OUT_FOR_DELIVERY' && toStatus == 'DELIVERED');
+    }
+
+    function isValidOrderItem(item) {
+      return item is map &&
+             item.keys().hasAll(['menuItemId', 'name', 'priceINR', 'qty', 'verdict', 'reasons']) &&
+             item.keys().hasOnly(['menuItemId', 'name', 'priceINR', 'qty', 'verdict', 'reasons']) &&
+             item.menuItemId is string && isValidId(item.menuItemId) &&
+             item.name is string && item.name.size() >= 1 && item.name.size() <= 120 &&
+             (item.priceINR is int || item.priceINR is float) && item.priceINR > 0 && item.priceINR <= 100000 &&
+             item.qty is int && item.qty >= 1 && item.qty <= 20 &&
+             item.verdict in ['SAFE', 'CAUTION', 'UNSAFE', 'UNVERIFIED'] &&
+             item.reasons is list && item.reasons.size() <= 30;
+    }
+
+    function isValidStatusHistoryEntry(entry, expectedStatus) {
+      return entry is map &&
+             'status' in entry && entry.status == expectedStatus &&
+             'at' in entry && entry.at is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+               'userId', 'address', 'phone', 'items', 'totalINR', 'status',
+               'statusHistory', 'warningsAcknowledged', 'hasWarnings', 'hasBlockedConflict',
+               'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId', 'customerName', 'address', 'phone', 'items', 'totalINR', 'status',
+               'statusHistory', 'warningsAcknowledged', 'hasWarnings', 'hasBlockedConflict',
+               'paymentMethod', 'createdAt', 'updatedAt'
+             ]) &&
+             data.userId is string && isValidId(data.userId) &&
+             isValidOptionalString(data, 'customerName', 120) &&
+             data.address is string && data.address.size() >= 5 && data.address.size() <= 400 &&
+             data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 20 &&
+             data.items is list && data.items.size() >= 1 && data.items.size() <= 30 &&
+             isValidOrderItem(data.items[0]) &&
+             (data.totalINR is int || data.totalINR is float) && data.totalINR > 0 && data.totalINR <= 500000 &&
+             isValidOrderStatus(data.status) &&
+             data.statusHistory is list && data.statusHistory.size() >= 1 && data.statusHistory.size() <= 10 &&
+             data.warningsAcknowledged is bool &&
+             data.hasWarnings is bool &&
+             data.hasBlockedConflict is bool &&
+             (!('paymentMethod' in data) || data.paymentMethod == 'CASH_ON_DELIVERY') &&
+             isPastOrNow(data.createdAt) &&
+             isPastOrNow(data.updatedAt);
+    }
+
+    // --- Collection Rules ---
+
+    // Private user profiles: strictly owner-only (even admins cannot view health profiles)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       (incoming().role == 'user' || (incoming().role == 'admin' && isAdmin()));
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().email == existing().email &&
+                       (
+                         (incoming().role == existing().role &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'name', 'conditions', 'allergies', 'diets',
+                            'avoidIngredients', 'consentAt', 'updatedAt'
+                          ])) ||
+                         (isAdmin() &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'name', 'role', 'conditions', 'allergies', 'diets',
+                            'avoidIngredients', 'consentAt', 'updatedAt'
+                          ]))
+                       );
+
+      allow delete: if isSignedIn() && isValidId(userId) && isOwner(userId);
+    }
+
+    // Trusted admin allowlist: users may check only their own UID doc; admins manage records
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+                       isValidId(adminUid) &&
+                       isValidAdminRecord(incoming(), adminUid) &&
+                       incoming().grantedBy == request.auth.uid &&
+                       isAdmin();
+
+      allow update: if isSignedIn() &&
+                       isValidId(adminUid) &&
+                       isValidAdminRecord(incoming(), adminUid) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().grantedBy == existing().grantedBy &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['email', 'label', 'updatedAt']) &&
+                       isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(adminUid) && isAdmin();
+    }
+
+    // Master ingredients catalog (no PII).
+    // Inactive ingredients remain readable to signed-in users so dishes still referencing them
+    // retain full allergen and diet checks rather than dropping to unverified.
+    match /ingredients/{ingredientId} {
+      allow get: if isSignedIn() && isValidId(ingredientId);
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(ingredientId) && isValidIngredient(incoming()) && isAdmin();
+      allow update: if isSignedIn() &&
+                       isValidId(ingredientId) &&
+                       isValidIngredient(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'aliases', 'allergens', 'flags', 'active', 'updatedAt'
+                       ]) &&
+                       isAdmin();
+      allow delete: if isSignedIn() && isValidId(ingredientId) && isAdmin();
+    }
+
+    // Menu items catalog (no PII)
+    match /menuItems/{itemId} {
+      allow get: if isSignedIn() &&
+                    isValidId(itemId) &&
+                    ((resource != null && resource.data.available == true) || isAdmin());
+      allow list: if isSignedIn() && (resource.data.available == true || isAdmin());
+      allow create: if isSignedIn() && isValidId(itemId) && isValidMenuItem(incoming()) && isAdmin();
+      allow update: if isSignedIn() &&
+                       isValidId(itemId) &&
+                       isValidMenuItem(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'description', 'category', 'priceINR', 'imageUrl',
+                         'available', 'ingredientIds', 'nutrition', 'ingredientsComplete', 'updatedAt'
+                       ]) &&
+                       isAdmin();
+      allow delete: if isSignedIn() && isValidId(itemId) && isAdmin();
+    }
+
+    // Orders: owner reads own orders; admins view & update status forward-only; never deleted
+    match /orders/{orderId} {
+      allow get: if isSignedIn() &&
+                    isValidId(orderId) &&
+                    ((resource != null && resource.data.userId == request.auth.uid) || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       isValidOrder(incoming()) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'PLACED' &&
+                       incoming().statusHistory.size() == 1 &&
+                       isValidStatusHistoryEntry(incoming().statusHistory[0], 'PLACED') &&
+                       (!incoming().hasBlockedConflict || (incoming().hasWarnings && incoming().warningsAcknowledged == true)) &&
+                       (!incoming().hasWarnings || incoming().warningsAcknowledged == true);
+
+      allow update: if isSignedIn() &&
+                       isValidId(orderId) &&
+                       isValidOrder(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().items == existing().items &&
+                       incoming().totalINR == existing().totalINR &&
+                       incoming().address == existing().address &&
+                       incoming().phone == existing().phone &&
+                       incoming().hasBlockedConflict == existing().hasBlockedConflict &&
+                       incoming().hasWarnings == existing().hasWarnings &&
+                       incoming().warningsAcknowledged == existing().warningsAcknowledged &&
+                       isValidOrderTransition(existing().status, incoming().status) &&
+                       incoming().statusHistory.size() == existing().statusHistory.size() + 1 &&
+                       isValidStatusHistoryEntry(
+                         incoming().statusHistory[incoming().statusHistory.size() - 1],
+                         incoming().status
+                       ) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'status', 'statusHistory', 'updatedAt'
+                       ]) &&
+                       isAdmin();
+
+      allow delete: if false;
+    }
+  }
+}

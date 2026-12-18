@@ -1,0 +1,314 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account and health profile. Strictly readable and writable only by the owning user; never readable by admins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owning Firebase Auth UID matching the document ID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name (1-120 characters)."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Google account email matching request.auth.token.email."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "Mirrored display role. Authorization is always enforced via verified bootstrap email or /admins/{uid}."
+        },
+        "conditions": {
+          "type": "array",
+          "description": "List of health condition keys (max 5): diabetes, hypertension, high_cholesterol, celiac, lactose_intolerance."
+        },
+        "allergies": {
+          "type": "array",
+          "description": "List of allergen keys (max 10): milk, egg, peanut, tree_nut, soy, gluten, fish, shellfish, sesame, mustard."
+        },
+        "diets": {
+          "type": "array",
+          "description": "List of dietary restriction keys (max 4): vegetarian, vegan, no_pork, no_beef."
+        },
+        "avoidIngredients": {
+          "type": "array",
+          "description": "List of custom ingredient names or aliases to avoid (max 50)."
+        },
+        "consentAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional Firestore Timestamp (FieldValue.serverTimestamp()) recording explicit consent. Required whenever any health profile array is non-empty."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore Timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore Timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "email",
+        "role",
+        "conditions",
+        "allergies",
+        "diets",
+        "avoidIngredients",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin allowlist record keyed by Firebase Auth UID. Writable only by existing admins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Granted admin Firebase Auth UID matching the document ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Admin email label for management visibility."
+        },
+        "label": {
+          "type": "string",
+          "description": "Optional admin note or name (max 120 characters)."
+        },
+        "grantedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID of the admin who granted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore Timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional Firestore Timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "email", "grantedBy", "createdAt"]
+    },
+    "Ingredient": {
+      "title": "Ingredient",
+      "description": "Master ingredient entry with aliases, allergens, and dietary flags. Admin-managed; readable by signed-in users (including inactive records) so rule checks stay intact for linked dishes.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Canonical ingredient name (1-100 characters)."
+        },
+        "aliases": {
+          "type": "array",
+          "description": "Alternative names/aliases (max 30 strings)."
+        },
+        "allergens": {
+          "type": "array",
+          "description": "Allergen enum values contained in this ingredient (max 10)."
+        },
+        "flags": {
+          "type": "array",
+          "description": "Dietary flag enum values: meat, pork, beef, animal_product (max 4)."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the ingredient is active in the catalog."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore Timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore Timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["name", "aliases", "allergens", "flags", "active", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Menu dish with ingredient references, per-serving nutrition map, and completeness flag. Admin-managed; available items readable by signed-in users.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Dish name (1-120 characters)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Dish description (max 600 characters)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Menu category (1-60 characters)."
+        },
+        "priceINR": {
+          "type": "number",
+          "description": "Price in INR (> 0)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional HTTPS image URL (max 500 characters)."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether the dish is currently available to order."
+        },
+        "ingredientIds": {
+          "type": "array",
+          "description": "List of /ingredients document IDs (max 50)."
+        },
+        "nutrition": {
+          "type": "object",
+          "description": "Map of optional per-serving numeric values (calories, sugarG, carbsG, sodiumMg, satFatG, proteinG) and optional boolean estimated."
+        },
+        "ingredientsComplete": {
+          "type": "boolean",
+          "description": "Admin confirmation that the ingredient list is complete; false yields UNVERIFIED for restricted users."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore Timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore Timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "category",
+        "priceINR",
+        "available",
+        "ingredientIds",
+        "nutrition",
+        "ingredientsComplete",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order containing per-item verdicts and warnings (never the customer's full medical profile). Forward-only status updates by admins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the ordering customer."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Optional customer display name (max 120 characters)."
+        },
+        "address": {
+          "type": "string",
+          "description": "Delivery address (5-400 characters)."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number (7-20 characters)."
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered item maps with menuItemId, name, priceINR, qty, verdict, and reasons (1-30 items)."
+        },
+        "totalINR": {
+          "type": "number",
+          "description": "Total order amount in INR (> 0)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PLACED", "CONFIRMED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"],
+          "description": "Current order lifecycle state."
+        },
+        "statusHistory": {
+          "type": "array",
+          "description": "Chronological list of status transition maps (max 10 entries)."
+        },
+        "warningsAcknowledged": {
+          "type": "boolean",
+          "description": "Must be true when hasWarnings is true."
+        },
+        "hasWarnings": {
+          "type": "boolean",
+          "description": "Whether any ordered item carries a CAUTION, UNSAFE, or UNVERIFIED verdict (including allergen/celiac warnings) or a cart nutrient warning."
+        },
+        "hasBlockedConflict": {
+          "type": "boolean",
+          "description": "Whether any item has an allergen or celiac warning; rules require hasWarnings == true and warningsAcknowledged == true when true."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CASH_ON_DELIVERY"],
+          "description": "Optional payment method marker (CASH_ON_DELIVERY)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable Firestore Timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore Timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "address",
+        "phone",
+        "items",
+        "totalINR",
+        "status",
+        "statusHistory",
+        "warningsAcknowledged",
+        "hasWarnings",
+        "hasBlockedConflict",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user accounts and private health profiles."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin allowlist records keyed by Firebase Auth UID."
+    },
+    "/ingredients/{ingredientId}": {
+      "schema": { "$ref": "#/entities/Ingredient" },
+      "description": "Shared ingredient master catalog managed by admins."
+    },
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Shared menu item catalog managed by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders readable by owner and admins, updated forward-only by admins."
+    }
+  }
+}

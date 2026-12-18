@@ -1,0 +1,6 @@
+{
+  "name": "SafePlate",
+  "description": "Health-aware food ordering app that checks dishes against your allergies, conditions, and diet before checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

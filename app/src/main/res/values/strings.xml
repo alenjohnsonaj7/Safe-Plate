@@ -1,0 +1,552 @@
+<resources>
+    <string name="app_name">SafePlate</string>
+    <string name="brand_mark_content_description">SafePlate shield and plate emblem</string>
+
+    <!-- Medical disclaimer & safety copy -->
+    <string name="medical_disclaimer">This is not medical advice. Consult your doctor. Kitchen cross-contamination is possible.</string>
+    <string name="demo_limits_notice">Demo values, not clinical guidance. Nutrient thresholds below are illustrative only and drive SafePlate\'s deterministic health rule engine.</string>
+
+    <!-- Sign-in screen -->
+    <string name="signin_tagline">Every dish checked against your health profile before you order.</string>
+    <string name="signin_subtitle">Deterministic allergen, condition, and diet checks — with plain-language explanations.</string>
+    <string name="signin_pillar_code_title">Code decides, AI explains</string>
+    <string name="signin_pillar_code_desc">Risk verdicts come strictly from deterministic rules, never AI guesses.</string>
+    <string name="signin_pillar_block_title">Allergen &amp; celiac warnings</string>
+    <string name="signin_pillar_block_desc">Matching allergens or gluten with celiac show clear high-risk warnings you review before ordering.</string>
+    <string name="signin_pillar_privacy_title">Private health profile</string>
+    <string name="signin_pillar_privacy_desc">Your conditions and allergies stay yours — kitchen staff never see them.</string>
+    <string name="signin_google_button">Sign in with Google</string>
+    <string name="signin_checking_session">Checking for an existing session…</string>
+    <string name="signin_error_title">Sign-in could not complete</string>
+    <string name="signin_error_dismiss">Dismiss</string>
+
+    <!-- Navigation -->
+    <string name="nav_menu">Menu</string>
+    <string name="nav_health">Health</string>
+    <string name="nav_account">Account</string>
+    <string name="nav_admin">Admin</string>
+    <string name="nav_about">Safety</string>
+    <string name="action_back">Back</string>
+
+    <!-- Roles -->
+    <string name="role_admin">Admin</string>
+    <string name="role_customer">Customer</string>
+    <string name="role_bootstrap_note">Verified primary administrator</string>
+    <string name="role_granted_note">Granted via admin directory</string>
+    <string name="role_customer_note">Standard customer access — admin routes and catalog writes are locked</string>
+
+    <!-- Sign out -->
+    <string name="action_sign_out">Sign out</string>
+    <string name="sign_out_dialog_title">Sign out of SafePlate?</string>
+    <string name="sign_out_dialog_body">You will need to sign in with Google again to access your account and orders.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_close">Close</string>
+
+    <!-- Account screen -->
+    <string name="account_loading">Syncing your account…</string>
+    <string name="account_error_title">Could not load your profile</string>
+    <string name="account_empty_title">Account profile not ready</string>
+    <string name="account_empty_body">Tap retry to finish initializing your SafePlate profile.</string>
+    <string name="account_section_identity">Account &amp; Role</string>
+    <string name="account_verified_email">Verified email</string>
+    <string name="account_unverified_email">Email not verified</string>
+    <string name="account_edit_name">Edit name</string>
+    <string name="account_edit_name_title">Update display name</string>
+    <string name="account_edit_name_label">Display name</string>
+    <string name="account_edit_name_error">Enter between 1 and 120 characters.</string>
+    <string name="account_uid_label">User ID</string>
+    <string name="account_copy_uid">Copy user ID</string>
+    <string name="account_uid_copied">User ID copied to clipboard</string>
+    <string name="account_last_updated">Last synced: %1$s</string>
+    <string name="account_section_health">Health Profile &amp; Consent</string>
+    <string name="account_consent_recorded">Consent recorded</string>
+    <string name="account_consent_pending">Consent not yet recorded</string>
+    <string name="account_health_phase_note">Your selections are private and only used by SafePlate\'s deterministic rule engine to flag dish conflicts.</string>
+    <string name="account_health_setup_button">Set up health profile</string>
+    <string name="account_health_edit_button">Edit health profile</string>
+    <string name="account_health_summary_empty">No conditions, allergies, or diets saved yet.</string>
+    <string name="account_health_summary_counts">%1$d conditions · %2$d allergies · %3$d diets · %4$d avoided</string>
+    <string name="account_section_roadmap">Build Progress</string>
+    <string name="account_roadmap_subtitle">Built one verified phase at a time with no placeholder controls.</string>
+    <string name="phase_status_active">Active</string>
+    <string name="phase_status_upcoming">Upcoming</string>
+    <string name="phase_1_label">1. Setup, Google sign-in, roles &amp; security rules</string>
+    <string name="phase_2_label">2. Admin: ingredients, menu &amp; Kerala seed data</string>
+    <string name="phase_3_label">3. Health profile &amp; deterministic rule engine + tests</string>
+    <string name="phase_4_label">4. Menu browsing, details, badges &amp; recommendations</string>
+    <string name="phase_5_label">5. Cart, checkout re-check &amp; live order tracking</string>
+    <string name="phase_6_label">6. Gemini report extraction, explanations &amp; assistant</string>
+    <string name="phase_7_label">7. Polish, error handling, security review &amp; docs</string>
+
+    <!-- Admin access screen -->
+    <string name="admin_header_title">Admin Access</string>
+    <string name="admin_header_subtitle">Only verified administrators can view this workspace or change admin access.</string>
+    <string name="admin_privacy_title">Customer medical data is isolated</string>
+    <string name="admin_privacy_body">Firestore security rules block admins from reading or listing user health profiles. On orders, you will only see per-item risk warnings.</string>
+    <string name="admin_directory_title">Authorized Administrators</string>
+    <string name="admin_add_button">Grant access</string>
+    <string name="admin_primary_badge">Primary</string>
+    <string name="admin_loading">Loading administrator directory…</string>
+    <string name="admin_error_title">Could not load administrators</string>
+    <string name="admin_empty_title">No additional admins granted yet</string>
+    <string name="admin_empty_body">Use \"Grant access\" with a teammate\'s User ID (shown on their Account screen) to add them.</string>
+    <string name="admin_revoke_cd">Revoke admin access for %1$s</string>
+    <string name="admin_revoke_title">Revoke admin access?</string>
+    <string name="admin_revoke_body">Remove %1$s from the administrator directory? They will immediately return to standard customer access.</string>
+    <string name="admin_revoke_confirm">Revoke</string>
+    <string name="admin_grant_title">Grant admin access</string>
+    <string name="admin_grant_uid_label">User ID (Firebase UID)</string>
+    <string name="admin_grant_uid_hint">Copy from the user\'s Account tab</string>
+    <string name="admin_grant_email_label">Account email</string>
+    <string name="admin_grant_label_label">Role note (optional)</string>
+    <string name="admin_grant_confirm">Grant</string>
+    <string name="admin_grant_uid_error">Enter a valid User ID (letters, numbers, _ or -, up to 128 chars).</string>
+    <string name="admin_grant_email_error">Enter a valid email address.</string>
+    <string name="admin_grant_label_error">Note must be 120 characters or fewer.</string>
+
+    <!-- About & safety screen -->
+    <string name="about_header_title">Safety &amp; Standards</string>
+    <string name="about_header_subtitle">How SafePlate protects your dietary decisions.</string>
+    <string name="about_verdicts_title">Verdict Legend</string>
+    <string name="about_verdicts_subtitle">Every verdict combines an icon, clear text, and colour — never colour alone.</string>
+    <string name="verdict_safe_label">No conflicts found in the listed data</string>
+    <string name="verdict_safe_desc">No matching allergy, celiac, avoided ingredient, diet conflict, or limit exceeded based on listed dish data.</string>
+    <string name="verdict_caution_label">Caution</string>
+    <string name="verdict_caution_desc">A nutrient exceeds its caution threshold, or milk is present with lactose intolerance. Requires acknowledgement.</string>
+    <string name="verdict_unsafe_label">Unsafe</string>
+    <string name="verdict_unsafe_desc">A hard rule or high nutrient limit is triggered. Allergen and celiac conflicts show a prominent warning and require confirmation at checkout — nothing is blocked.</string>
+    <string name="verdict_unverified_label">Unverified</string>
+    <string name="verdict_unverified_desc">Unknown is never safe. Shown when required nutrition or complete ingredient data is missing for your restriction.</string>
+    <string name="about_rules_title">Non-Negotiable Safety Rules</string>
+    <string name="about_rule_1">1. Code decides, AI explains. Risk verdicts come from a deterministic rule engine — AI never creates or overrides a verdict.</string>
+    <string name="about_rule_2">2. Unknown is not safe. Missing ingredient or nutrition data gives Unverified, never Safe.</string>
+    <string name="about_rule_3">3. Fresh check at checkout. Every item is re-evaluated against current database records before an order is placed.</string>
+    <string name="about_rule_4">4. Humans confirm extractions. Nothing read from a medical report is saved until you review and confirm it.</string>
+    <string name="about_rule_5">5. Do not keep reports. Uploaded files are processed in memory and discarded — never stored or logged.</string>
+    <string name="about_rule_6">6. Honest safe labels. SafePlate never claims \"100% safe\"; it states \"No conflicts found in the listed data\".</string>
+    <string name="about_rule_7">7. Priority order: Unsafe &gt; Unverified &gt; Caution &gt; No conflicts found. Multiple conflicts return every reason.</string>
+    <string name="about_limits_title">Per-Serving Nutrient Limits (Demo)</string>
+    <string name="about_limits_col_condition">Condition</string>
+    <string name="about_limits_col_nutrient">Nutrient</string>
+    <string name="about_limits_col_caution">Caution &gt;</string>
+    <string name="about_limits_col_unsafe">Unsafe &gt;</string>
+    <string name="about_platform_title">Android Security Note</string>
+    <string name="about_platform_body">This native Android app uses Google Sign-In, Cloud Firestore security rules for per-user isolation and admin access control, and Firebase AI Logic with App Check so no Gemini API key is stored in the app. Because there is no separate Node.js server here, checkout re-runs the deterministic rule engine against fresh database records before placing an order. For production deployment, moving order creation behind a backend endpoint prevents direct-API bypasses.</string>
+
+    <!-- Feedback messages -->
+    <string name="msg_name_updated">Display name updated.</string>
+    <string name="msg_admin_granted">Administrator access granted.</string>
+    <string name="msg_admin_revoked">Administrator access revoked.</string>
+    <string name="msg_signed_out">Signed out.</string>
+    <string name="phase_status_done">Done</string>
+
+    <!-- Common Phase 2 actions -->
+    <string name="action_add">Add</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear_search">Clear search</string>
+
+    <!-- Admin workspace & tabs -->
+    <string name="admin_workspace_title">Catalog &amp; Admin</string>
+    <string name="admin_catalog_summary">%1$d dishes (%2$d available) · %3$d ingredients</string>
+    <string name="admin_tab_menu">Menu</string>
+    <string name="admin_tab_ingredients">Ingredients</string>
+    <string name="admin_tab_access">Access</string>
+    <string name="admin_load_demo_button">Load demo data</string>
+    <string name="admin_load_demo_short">Load demo</string>
+    <string name="admin_seed_dialog_title">Load Kerala demo catalog?</string>
+    <string name="admin_seed_dialog_body">Adds up to %1$d sample ingredients and %2$d Kerala &amp; South Indian dishes (including items with incomplete data to test Unverified verdicts). All nutrition values are marked as estimated. Existing entries are skipped so your edits stay untouched.</string>
+    <string name="admin_filter_all">All</string>
+    <string name="admin_empty_filter_title">No matching entries</string>
+    <string name="admin_empty_filter_body">Try clearing your search or choosing a different filter.</string>
+
+    <!-- Admin ingredients -->
+    <string name="admin_ing_search_hint">Search ingredients or aliases…</string>
+    <string name="admin_ing_filter_allergens">Has allergens</string>
+    <string name="admin_ing_filter_inactive">Inactive</string>
+    <string name="admin_ing_loading">Loading ingredients…</string>
+    <string name="admin_ing_error_title">Could not load ingredients</string>
+    <string name="admin_ing_empty_title">No ingredients yet</string>
+    <string name="admin_ing_empty_body">Add ingredients manually with allergen tags and aliases, or load the Kerala demo catalog.</string>
+    <string name="admin_ing_count">Showing %1$d of %2$d ingredients</string>
+    <string name="admin_ing_aliases_display">Aliases: %1$s</string>
+    <string name="admin_status_inactive">Inactive</string>
+    <string name="admin_ing_add_title">Add ingredient</string>
+    <string name="admin_ing_edit_title">Edit ingredient</string>
+    <string name="admin_ing_name_label">Ingredient name</string>
+    <string name="admin_ing_name_hint">e.g. Ghee</string>
+    <string name="admin_ing_name_error">Enter 1 to 100 characters.</string>
+    <string name="admin_ing_aliases_label">Aliases (comma-separated)</string>
+    <string name="admin_ing_aliases_hint">e.g. clarified butter, ney, neyyu</string>
+    <string name="admin_ing_aliases_helper">Used by the rule engine to catch avoided ingredients under alternate names.</string>
+    <string name="admin_ing_aliases_error">Up to 30 aliases, each 80 characters or fewer.</string>
+    <string name="admin_ing_allergens_label">Allergens contained</string>
+    <string name="admin_ing_flags_label">Dietary flags</string>
+    <string name="admin_ing_active_label">Active in catalog</string>
+    <string name="admin_ing_active_helper">Inactive ingredients remain linked to existing dishes for safety checks.</string>
+    <string name="admin_ing_edit_cd">Edit %1$s</string>
+    <string name="admin_ing_delete_cd">Delete %1$s</string>
+    <string name="admin_ing_delete_title">Delete ingredient?</string>
+    <string name="admin_ing_delete_body">Permanently remove \"%1$s\" from the ingredient catalog?</string>
+    <string name="admin_ing_delete_blocked_title">Ingredient is in use</string>
+    <string name="admin_ing_delete_blocked_body">\"%1$s\" cannot be deleted because %2$d dish(es) reference it (%3$s). Remove it from those dishes first, or toggle it inactive so allergen metadata is never lost.</string>
+
+    <!-- Admin menu -->
+    <string name="admin_menu_search_hint">Search dishes or categories…</string>
+    <string name="admin_menu_filter_available">Available</string>
+    <string name="admin_menu_filter_disabled">Disabled</string>
+    <string name="admin_menu_filter_incomplete">Incomplete data</string>
+    <string name="admin_menu_loading">Loading menu…</string>
+    <string name="admin_menu_error_title">Could not load menu</string>
+    <string name="admin_menu_empty_title">No dishes on the menu yet</string>
+    <string name="admin_menu_empty_body">Create dishes linked to your ingredients, or load the Kerala demo catalog to get started.</string>
+    <string name="admin_menu_count">Showing %1$d of %2$d dishes</string>
+    <string name="admin_menu_status_disabled">Disabled</string>
+    <string name="admin_menu_badge_incomplete">Incomplete list</string>
+    <string name="admin_menu_badge_ingredients_count">%1$d ingredients</string>
+    <string name="admin_menu_badge_missing_nutrition">Missing nutrition</string>
+    <string name="admin_menu_badge_estimated">Estimated</string>
+    <string name="admin_menu_add_title">Add dish</string>
+    <string name="admin_menu_edit_title">Edit dish</string>
+    <string name="admin_menu_name_label">Dish name</string>
+    <string name="admin_menu_name_error">Enter 1 to 120 characters.</string>
+    <string name="admin_menu_desc_label">Description</string>
+    <string name="admin_menu_desc_error">Maximum 600 characters.</string>
+    <string name="admin_menu_category_label">Category</string>
+    <string name="admin_menu_category_error">Enter 1 to 60 characters.</string>
+    <string name="admin_menu_price_label">Price (INR)</string>
+    <string name="admin_menu_price_error">Enter a price greater than 0 (up to 100,000).</string>
+    <string name="admin_menu_image_url_label">Image URL (optional)</string>
+    <string name="admin_menu_image_url_error">Must start with https:// (max 500 chars).</string>
+    <string name="admin_menu_available_label">Available to order</string>
+    <string name="admin_menu_available_helper">Disabled dishes are hidden from customers.</string>
+    <string name="admin_menu_complete_label">Ingredient list is complete</string>
+    <string name="admin_menu_complete_helper">Keep off if any ingredient may be missing — SafePlate will flag Unverified for restricted users.</string>
+    <string name="admin_menu_ingredients_section">Ingredients</string>
+    <string name="admin_menu_ingredients_selected">%1$d / 50 selected</string>
+    <string name="admin_menu_no_ingredients_hint">No ingredients available yet. Add them in the Ingredients tab or load demo data first.</string>
+    <string name="admin_menu_nutrition_section">Nutrition per serving (optional)</string>
+    <string name="admin_menu_nutrition_helper">Leave unknown values blank — unknown data yields Unverified, never safe.</string>
+    <string name="admin_menu_nutrition_error">Nutrition values must be valid non-negative numbers within allowed limits.</string>
+    <string name="admin_menu_estimated_label">Nutrition is estimated</string>
+    <string name="admin_menu_estimated_helper">Clearly labels values as estimated rather than lab-verified.</string>
+    <string name="admin_menu_edit_cd">Edit %1$s</string>
+    <string name="admin_menu_delete_cd">Delete %1$s</string>
+    <string name="admin_menu_delete_title">Delete dish?</string>
+    <string name="admin_menu_delete_body">Permanently remove \"%1$s\" from the menu? Existing orders keep their saved snapshot.</string>
+
+    <string name="nutrient_calories">Calories (kcal)</string>
+    <string name="nutrient_sugar">Sugar (g)</string>
+    <string name="nutrient_carbs">Carbs (g)</string>
+    <string name="nutrient_sodium">Sodium (mg)</string>
+    <string name="nutrient_sat_fat">Sat. fat (g)</string>
+    <string name="nutrient_protein">Protein (g)</string>
+
+    <!-- Phase 2 feedback -->
+    <string name="msg_ingredient_saved">Ingredient saved.</string>
+    <string name="msg_ingredient_deleted">Ingredient deleted.</string>
+    <string name="msg_menu_item_saved">Dish saved.</string>
+    <string name="msg_menu_item_deleted">Dish deleted.</string>
+    <string name="msg_seed_loaded">Loaded %1$d ingredients and %2$d dishes (%3$d skipped).</string>
+    <string name="msg_seed_already_loaded">Demo data is already loaded (%1$d ingredients, %2$d dishes skipped).</string>
+
+    <!-- Phase 3: Health profile & onboarding -->
+    <string name="health_screen_title">Health Profile</string>
+    <string name="health_screen_subtitle">Private dietary and medical settings used to check every dish before you order.</string>
+    <string name="health_loading">Loading your health profile…</string>
+    <string name="health_error_title">Could not load your health profile</string>
+    <string name="health_empty_title">Health profile not ready</string>
+    <string name="health_empty_body">Tap retry to finish preparing your SafePlate account.</string>
+    <string name="health_save_button">Save health profile</string>
+    <string name="health_reset_button">Reset changes</string>
+    <string name="health_no_changes_hint">All changes are saved.</string>
+    <string name="health_unsaved_hint">You have unsaved changes.</string>
+    <string name="health_consent_recorded_on">Consent recorded on %1$s</string>
+    <string name="health_consent_title">Consent to save health data</string>
+    <string name="health_consent_body">SafePlate stores your conditions, allergies, diets, and avoided ingredients strictly in your private account to run automated dish safety checks. Kitchen staff and admins never see your health profile. You can edit or permanently delete this data at any time.</string>
+    <string name="health_consent_checkbox">I consent to SafePlate storing my health preferences for automated dish checks, and I understand this is not medical advice.</string>
+    <string name="health_consent_required_error">Please confirm consent above before saving your health profile.</string>
+    <string name="health_privacy_note">Private to your account — admins only see per-item warnings on an order, never your medical profile.</string>
+
+    <string name="health_conditions_title">Health conditions</string>
+    <string name="health_conditions_subtitle">Celiac flags gluten with a high-risk warning. Lactose intolerance flags milk as caution. Other conditions check demo per-serving nutrient limits.</string>
+    <string name="health_allergies_title">Food allergies</string>
+    <string name="health_allergies_subtitle">Matching allergens (including known aliases like ghee for milk) are flagged Unsafe with a clear warning — you can still order after confirming.</string>
+    <string name="health_diets_title">Dietary preferences</string>
+    <string name="health_diets_subtitle">Violations are flagged Unsafe and require your explicit acknowledgement before ordering.</string>
+    <string name="health_avoid_title">Ingredients to avoid</string>
+    <string name="health_avoid_subtitle">Matched by ingredient name or alias (e.g. garlic, clarified butter, onion). Up to 50 items.</string>
+    <string name="health_avoid_input_label">Add an ingredient name or alias</string>
+    <string name="health_avoid_input_hint">e.g. garlic, clarified butter</string>
+    <string name="health_avoid_count">%1$d / 50</string>
+    <string name="health_avoid_empty">No custom avoided ingredients added yet.</string>
+    <string name="health_avoid_remove_cd">Remove %1$s</string>
+    <string name="health_avoid_error_length">Enter between 1 and 80 characters.</string>
+    <string name="health_avoid_error_duplicate">That ingredient is already on your list.</string>
+    <string name="health_avoid_error_limit">You can add up to 50 avoided ingredients.</string>
+
+    <string name="health_delete_title">Delete my health data</string>
+    <string name="health_delete_body">Permanently removes your saved conditions, allergies, diets, avoided ingredients, and recorded consent. Your account and past orders are not deleted.</string>
+    <string name="health_delete_button">Delete my health data</string>
+    <string name="health_delete_dialog_title">Delete all health data?</string>
+    <string name="health_delete_dialog_body">This permanently clears your conditions, allergies, diets, avoided ingredients, and consent from your profile. Dishes will no longer be checked against these restrictions until you set them up again.</string>
+    <string name="health_delete_confirm">Delete data</string>
+
+    <string name="onboarding_step_label">Step %1$d of %2$d</string>
+    <string name="onboarding_skip">Skip for now</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_next">Continue</string>
+    <string name="onboarding_finish">Save health profile</string>
+    <string name="onboarding_welcome_title">Personalize your food safety</string>
+    <string name="onboarding_welcome_subtitle">Before saving any health preferences, please review how SafePlate protects and uses your information.</string>
+    <string name="onboarding_pillar_private">Stored privately — even restaurant admins cannot read your profile.</string>
+    <string name="onboarding_pillar_rules">Deterministic rules decide every verdict; missing data is marked Unverified, never safe.</string>
+    <string name="onboarding_pillar_control">Update or permanently delete your health data anytime from the Health tab.</string>
+    <string name="onboarding_step2_title">Conditions &amp; allergies</string>
+    <string name="onboarding_step2_subtitle">Select everything that applies. Leave both blank if none apply to you.</string>
+    <string name="onboarding_step3_title">Diet &amp; ingredients to avoid</string>
+    <string name="onboarding_step3_subtitle">Choose any dietary rules or specific ingredients you want flagged, then save.</string>
+    <string name="onboarding_review_note">Selected so far: %1$d conditions · %2$d allergies · %3$d diets · %4$d avoided.</string>
+    <string name="onboarding_skip_note">No health data will be saved if you skip. You can complete setup later from the Health tab.</string>
+
+    <!-- Phase 3 feedback -->
+    <string name="msg_health_saved">Health profile saved.</string>
+    <string name="msg_health_deleted">Your health data has been deleted.</string>
+
+    <!-- Phase 4: Customer menu & dish details -->
+    <string name="menu_title">Menu</string>
+    <string name="menu_subtitle_personalized">%1$d of %2$d dishes have no conflicts in the listed data.</string>
+    <string name="menu_subtitle_default">%1$d available dishes — set up your Health profile for personalized checks.</string>
+    <string name="menu_search_hint">Search dishes, categories, or ingredients…</string>
+    <string name="menu_safe_only_label">Show only safe for me</string>
+    <string name="menu_safe_only_sublabel">Filters strictly to dishes with no conflicts in listed data (%1$d)</string>
+    <string name="menu_category_all">All</string>
+    <string name="menu_count_label">Showing %1$d of %2$d dishes</string>
+    <string name="menu_loading">Loading today\'s menu…</string>
+    <string name="menu_error_title">Could not load the menu</string>
+    <string name="menu_empty_title">No dishes available right now</string>
+    <string name="menu_empty_body_customer">Check back soon once the kitchen publishes available dishes.</string>
+    <string name="menu_empty_body_admin">Add dishes or load the Kerala demo catalog from the Admin workspace.</string>
+    <string name="menu_open_admin_button">Open Admin menu</string>
+    <string name="menu_empty_filter_title">No dishes match your filters</string>
+    <string name="menu_empty_filter_body">Try turning off \"Show only safe for me\", clearing search, or choosing another category.</string>
+    <string name="menu_clear_filters">Clear filters</string>
+    <string name="menu_profile_prompt_title">Personalize your safety badges</string>
+    <string name="menu_profile_prompt_body">Add allergies, conditions, or diets so every dish is checked before you order.</string>
+    <string name="menu_profile_prompt_action">Set up</string>
+    <string name="menu_card_blocked_note">Allergy / celiac warning</string>
+    <string name="menu_card_reasons_count">%1$d warning(s)</string>
+    <string name="menu_card_estimated_note">Est. nutrition</string>
+    <string name="menu_card_incomplete_note">Incomplete data</string>
+
+    <string name="detail_title">Dish details</string>
+    <string name="detail_not_found_title">Dish is unavailable</string>
+    <string name="detail_not_found_body">This dish may have been removed or disabled by the kitchen.</string>
+    <string name="detail_back_to_menu">Back to menu</string>
+    <string name="detail_safety_title">Safety check</string>
+    <string name="detail_status_blocked">High-risk warning — matches a saved allergy or celiac rule. Review carefully and confirm at checkout if you still wish to order.</string>
+    <string name="detail_status_ack">You will need to explicitly acknowledge these warnings before placing an order.</string>
+    <string name="detail_status_safe_active">No conflicts found in the listed data against your active health profile.</string>
+    <string name="detail_status_safe_no_profile">No health restrictions are saved yet. Set up your Health profile to check this dish against allergies, conditions, or diets.</string>
+    <string name="detail_reasons_title">Findings (%1$d)</string>
+    <string name="detail_reason_limit">Rule limit: %1$s</string>
+    <string name="detail_ingredients_title">Ingredients</string>
+    <string name="detail_ingredients_complete">Complete list</string>
+    <string name="detail_ingredients_incomplete">Incomplete list</string>
+    <string name="detail_ingredients_incomplete_note">The kitchen has not confirmed this ingredient list is complete. Restricted users see Unverified rather than Safe.</string>
+    <string name="detail_ingredients_empty">No ingredients are listed for this dish.</string>
+    <string name="detail_ingredient_inactive">Inactive in catalog (still checked)</string>
+    <string name="detail_ingredient_missing">Unverified ingredient record</string>
+    <string name="detail_nutrition_title">Nutrition per serving</string>
+    <string name="detail_nutrition_estimated">Estimated</string>
+    <string name="detail_nutrition_unknown">Unknown</string>
+    <string name="detail_nutrition_demo_note">Nutrition values marked estimated are not lab-verified. Unknown values yield Unverified for matching conditions, never Safe.</string>
+    <string name="detail_alternatives_title">Safer alternatives in %1$s</string>
+    <string name="detail_alternatives_subtitle">Filtered strictly to dishes with no conflicts in listed data, ranked by ingredient similarity and price closeness.</string>
+    <string name="detail_alternatives_empty">No other dishes in %1$s currently have zero conflicts with your health profile.</string>
+    <string name="detail_alt_similarity">%1$d%% ingredient match</string>
+    <string name="detail_alt_price_same">Same price</string>
+    <string name="detail_alt_price_less">%1$s less</string>
+    <string name="detail_alt_price_more">%1$s more</string>
+
+    <!-- Phase 5: Cart, checkout, live orders & admin dashboard -->
+    <string name="nav_orders">Orders</string>
+    <string name="account_safety_title">Safety &amp; Standards</string>
+    <string name="account_safety_subtitle">Verdict legend, safety rules, and demo per-serving nutrient limits.</string>
+
+    <string name="cart_title">Cart &amp; Checkout</string>
+    <string name="cart_heading">Your cart</string>
+    <string name="cart_open_cd">Open cart</string>
+    <string name="cart_add_button">Add</string>
+    <string name="cart_add_short">ADD</string>
+    <string name="cart_view_bar_label">%1$d item(s) | %2$s</string>
+    <string name="cart_view_button">View Cart</string>
+    <string name="detail_add_to_cart">Add item · %1$s</string>
+    <string name="cart_item_count">%1$d item(s)</string>
+    <string name="cart_clear">Clear cart</string>
+    <string name="cart_remove">Remove</string>
+    <string name="cart_remove_item_cd">Remove %1$s from cart</string>
+    <string name="cart_decrease_qty_cd">Decrease quantity of %1$s</string>
+    <string name="cart_increase_qty_cd">Increase quantity of %1$s</string>
+    <string name="cart_view_details">View details</string>
+    <string name="cart_loading">Checking latest menu for your cart…</string>
+    <string name="cart_empty_title">Your cart is empty</string>
+    <string name="cart_empty_body">Add dishes from the menu to review combined nutrition and place an order.</string>
+    <string name="cart_browse_menu">Browse menu</string>
+    <string name="cart_unavailable_title">Dish is no longer available</string>
+    <string name="cart_unavailable_body">This item was disabled or removed by the kitchen. Remove it to continue.</string>
+    <string name="cart_severe_warning_title">High-risk allergy or celiac warning</string>
+    <string name="cart_severe_warning_body">One or more dishes match a saved allergy or celiac rule. Ordering is not blocked — please review each warning below and tick the box to confirm.</string>
+    <string name="cart_review_banner_title">Please review updated safety check</string>
+    <string name="cart_error_banner_title">Could not place order</string>
+    <string name="cart_nutrition_title">Combined cart nutrition (%1$d items)</string>
+    <string name="cart_nutrition_subtitle">Compared against demo per-serving limits to highlight combined intake.</string>
+    <string name="cart_nutrition_missing_suffix">+ %1$d unknown</string>
+    <string name="cart_delivery_title">Delivery &amp; payment</string>
+    <string name="cart_address_label">Delivery address</string>
+    <string name="cart_address_hint">House/flat, street, landmark, city</string>
+    <string name="cart_address_error">Enter between 5 and 400 characters.</string>
+    <string name="cart_phone_label">Phone number</string>
+    <string name="cart_phone_hint">e.g. +91 98765 43210</string>
+    <string name="cart_phone_error">Enter a valid phone number (7–20 characters).</string>
+    <string name="cart_payment_label">Payment method</string>
+    <string name="payment_cash_on_delivery">Cash on delivery</string>
+    <string name="cart_ack_title">Acknowledge safety warnings</string>
+    <string name="cart_ack_body">I have reviewed all safety warnings (including any allergy, celiac, or unverified nutrition notices) above and still want to place this order.</string>
+    <string name="cart_ack_error">Please confirm you reviewed all warnings before ordering.</string>
+    <string name="cart_total_label">Order total</string>
+    <string name="cart_recheck_note">Every dish, ingredient, price, and your health profile are re-checked directly against live database records before your order is created.</string>
+    <string name="cart_placing_order">Verifying &amp; placing order…</string>
+    <string name="cart_place_order_button">Place order · %1$s</string>
+
+    <string name="orders_title">My Orders</string>
+    <string name="orders_subtitle">Live status updates from the kitchen.</string>
+    <string name="orders_loading">Loading your orders…</string>
+    <string name="orders_error_title">Could not load your orders</string>
+    <string name="orders_empty_title">No orders yet</string>
+    <string name="orders_empty_body">Once you place an order, you can track every step live right here.</string>
+    <string name="order_code_label">Order #%1$s</string>
+    <string name="order_warnings_acknowledged">Warnings acknowledged</string>
+    <string name="order_items_heading">Items &amp; safety snapshot</string>
+    <string name="order_tracking_heading">Order status</string>
+    <string name="order_status_placed">Placed</string>
+    <string name="order_status_confirmed">Confirmed</string>
+    <string name="order_status_preparing">Preparing</string>
+    <string name="order_status_out_for_delivery">Out for delivery</string>
+    <string name="order_status_delivered">Delivered</string>
+    <string name="order_status_cancelled">Cancelled</string>
+
+    <string name="admin_tab_dashboard">Dashboard</string>
+    <string name="admin_tab_orders">Orders</string>
+    <string name="admin_tab_orders_count">Orders (%1$d)</string>
+    <string name="admin_orders_loading">Loading live orders…</string>
+    <string name="admin_orders_error_title">Could not load orders</string>
+    <string name="admin_orders_empty_title">No orders received yet</string>
+    <string name="admin_orders_empty_body">New customer orders will appear here automatically in real time.</string>
+    <string name="admin_orders_filter_active">Active</string>
+    <string name="admin_orders_count">Showing %1$d of %2$d orders</string>
+    <string name="admin_orders_privacy_note">Per-item warnings only — customer health profiles remain private and hidden from admins.</string>
+    <string name="admin_orders_action_confirm">Confirm order</string>
+    <string name="admin_orders_action_prepare">Start preparing</string>
+    <string name="admin_orders_action_dispatch">Out for delivery</string>
+    <string name="admin_orders_action_deliver">Mark delivered</string>
+    <string name="admin_orders_cancel_title">Cancel order #%1$s?</string>
+    <string name="admin_orders_cancel_body">This cannot be undone. Orders can only be cancelled before they go out for delivery.</string>
+    <string name="admin_orders_cancel_confirm">Cancel order</string>
+
+    <string name="admin_dash_today_orders">Today\'s orders</string>
+    <string name="admin_dash_all_time_count">%1$d all time</string>
+    <string name="admin_dash_pending_orders">Pending orders</string>
+    <string name="admin_dash_cancelled_count">%1$d cancelled</string>
+    <string name="admin_dash_today_revenue">Today\'s revenue</string>
+    <string name="admin_dash_total_revenue">Total revenue</string>
+    <string name="admin_dash_excl_cancelled">Excl. cancelled</string>
+    <string name="admin_dash_active_title">Active orders</string>
+    <string name="admin_dash_view_all">Manage all</string>
+    <string name="admin_dash_no_active">No active orders right now.</string>
+    <string name="admin_dash_catalog_title">Catalog snapshot</string>
+    <string name="admin_dash_available">Available</string>
+    <string name="admin_dash_disabled">Disabled</string>
+    <string name="admin_dash_incomplete">Incomplete</string>
+    <string name="admin_dash_ingredients_note">%1$d total ingredients (%2$d inactive, still checked on linked dishes).</string>
+
+    <string name="msg_order_placed">Order #%1$s placed! Pay cash on delivery.</string>
+    <string name="msg_cart_limit_reached">Cart limit reached (up to 30 dishes, 20 per dish).</string>
+    <string name="msg_order_status_updated">Order status updated to %1$s.</string>
+
+    <!-- Phase 6: Report extraction, plain-language explanations & admin assistant -->
+    <string name="report_card_title">Import from a medical report</string>
+    <string name="report_card_subtitle">Upload a PDF, JPG, or PNG (up to 5 MB) to pre-fill supported conditions and allergies. You review and confirm every item before anything is added.</string>
+    <string name="report_privacy_note">Processed in memory only and discarded immediately — never stored or logged. Raw lab values are not used to diagnose conditions.</string>
+    <string name="report_upload_button">Choose report file</string>
+    <string name="report_status_reading">Reading file in memory…</string>
+    <string name="report_status_extracting">Checking report for listed conditions and allergies…</string>
+    <string name="report_manual_fallback">You can still pick your conditions and allergies manually below.</string>
+    <string name="report_discard_button">Discard</string>
+    <string name="report_ai_badge">AI extraction</string>
+    <string name="report_review_title">Review before adding</string>
+    <string name="report_review_subtitle">Every box starts unchecked. Tick only the items you want copied into your draft, then tap Save health profile below.</string>
+    <string name="report_no_matches">No supported conditions or allergies were explicitly stated in this file. You can enter restrictions manually below.</string>
+    <string name="report_unrecognized_title">Other mentions (not mapped automatically)</string>
+    <string name="report_apply_button">Add %1$d selected to draft</string>
+    <string name="report_already_selected">Already selected</string>
+    <string name="report_error_unreadable">Could not read the selected file. Please choose another file.</string>
+    <string name="report_error_empty">The selected file is empty.</string>
+    <string name="report_error_too_large">File exceeds the 5 MB limit. Choose a smaller PDF, JPG, or PNG.</string>
+    <string name="report_error_unsupported_type">Only valid PDF, JPG, or PNG files are supported.</string>
+    <string name="report_error_timeout">Report extraction timed out. Please try again.</string>
+    <string name="report_error_generic">Could not extract items from this report right now.</string>
+    <string name="msg_report_applied">Added %1$d confirmed item(s) to your draft. Tap Save health profile to store.</string>
+    <string name="msg_report_already_present">Selected items are already in your health profile draft.</string>
+
+    <string name="detail_explain_button">Explain in plain language</string>
+    <string name="detail_explain_loading">Writing plain-language explanation…</string>
+    <string name="detail_explain_badge">AI explanation</string>
+    <string name="detail_explain_note">Verdict decided by safety rules</string>
+    <string name="detail_explain_timeout">Explanation request timed out. Please try again.</string>
+    <string name="detail_explain_error_fallback">Could not generate a plain-language explanation right now.</string>
+    <string name="detail_explain_unaffected">The safety verdict and findings above are unaffected.</string>
+
+    <string name="admin_ai_title">Ingredient &amp; nutrition assistant</string>
+    <string name="admin_ai_estimate_label">AI estimate</string>
+    <string name="admin_ai_subtitle">Suggests matching catalog ingredients and approximate per-serving nutrition from the dish name and description. Always review before saving.</string>
+    <string name="admin_ai_applied_badge">AI estimate applied — review &amp; verify</string>
+    <string name="admin_ai_suggest_button">Suggest draft</string>
+    <string name="admin_ai_enter_name_hint">Enter a dish name first</string>
+    <string name="admin_ai_loading">Drafting AI estimate…</string>
+    <string name="admin_ai_matched_line">Matched catalog ingredients (%1$d): %2$s</string>
+    <string name="admin_ai_none">None matched</string>
+    <string name="admin_ai_unmatched_line">Not in catalog yet: %1$s</string>
+    <string name="admin_ai_nutrition_line">Estimated nutrition: %1$s</string>
+    <string name="admin_ai_safety_note">Applying keeps nutrition marked as estimated and turns off \"Ingredient list is complete\" until you verify every ingredient and tap Save.</string>
+    <string name="admin_ai_apply_button">Apply AI estimate</string>
+    <string name="admin_ai_timeout">Assistant request timed out. You can still edit ingredients and nutrition manually.</string>
+    <string name="admin_ai_error_fallback">Could not generate an AI estimate right now. You can continue editing manually.</string>
+
+    <!-- Swiggy-style storefront & warnings-only additions -->
+    <string name="topbar_subtitle_checked">Checked for your profile (%1$d)</string>
+    <string name="topbar_subtitle_setup">Set health profile</string>
+    <string name="menu_search_swiggy_hint">Search for dishes, ingredients…</string>
+    <string name="menu_whats_on_mind">What\'s on your mind?</string>
+    <string name="menu_quick_picks">Safe picks for you</string>
+    <string name="menu_all_dishes_heading">Recommended dishes (%1$d)</string>
+    <string name="menu_safe_chip_label">Safe for me (%1$d)</string>
+    <string name="menu_veg_chip_label">Pure Veg</string>
+    <string name="menu_shield_active_title">Health shield active</string>
+    <string name="menu_shield_active_body">%1$d of %2$d dishes have no conflicts. Risky dishes show warnings — never blocked.</string>
+    <string name="menu_shield_edit">Edit</string>
+    <string name="menu_view_cart_subtext">Cash on delivery</string>
+    <string name="veg_indicator_cd">Vegetarian dish</string>
+    <string name="non_veg_indicator_cd">Non-vegetarian dish</string>
+    <string name="detail_severe_pill">High-risk warning</string>
+    <string name="cart_bill_title">Bill Details</string>
+    <string name="cart_bill_item_total">Item total</string>
+    <string name="cart_bill_delivery">Delivery fee</string>
+    <string name="cart_bill_free">FREE</string>
+    <string name="cart_bill_payment">Payment</string>
+    <string name="cart_bill_to_pay">To Pay</string>
+    <string name="cart_items_card_title">Items in your cart</string>
+    <string name="order_high_risk_warning_tag">High-risk allergy/celiac warning</string>
+    <string name="signin_hero_badge">Health-aware food delivery</string>
+</resources>
